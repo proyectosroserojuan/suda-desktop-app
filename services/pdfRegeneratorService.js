@@ -259,15 +259,34 @@ if (esCombinado) {
 
 // En services/pdfRegeneratorService.js - modificar prepararDatosParaPDF
     async prepararDatosParaPDF(cita, examenData, tipo = 'audiometria') {
-        let valoresOD = examenData?.valores_od || {};
-        let valoresOI = examenData?.valores_oi || {};
-        
-        if (typeof valoresOD === 'string') {
-            try { valoresOD = JSON.parse(valoresOD); } catch(e) { valoresOD = {}; }
-        }
-        if (typeof valoresOI === 'string') {
-            try { valoresOI = JSON.parse(valoresOI); } catch(e) { valoresOI = {}; }
-        }
+
+        const parseJSON = (val, fallback = {}) => {
+    if (!val) return fallback;
+    if (typeof val === 'string') {
+        try { return JSON.parse(val); } catch (e) { return fallback; }
+    }
+    return val;
+};
+
+let valoresOD = parseJSON(examenData?.valores_od);
+let valoresOI = parseJSON(examenData?.valores_oi);
+const nrFlags = parseJSON(examenData?.nr_flags, { od: {}, oi: {} });
+
+// 🔥 Si es logoaudiometría, armar los valores desde las columnas de la BD
+if (tipo === 'logoaudiometria') {
+    valoresOD = {
+        urv:      examenData?.urv_od      ?? valoresOD.urv      ?? '',
+        upalabra: examenData?.upalabra_od ?? valoresOD.upalabra ?? '',
+        udisc:    examenData?.udisc_od    ?? valoresOD.udisc    ?? '',
+        pmax:     examenData?.pmax_od     ?? valoresOD.pmax     ?? ''
+    };
+    valoresOI = {
+        urv:      examenData?.urv_oi      ?? valoresOI.urv      ?? '',
+        upalabra: examenData?.upalabra_oi ?? valoresOI.upalabra ?? '',
+        udisc:    examenData?.udisc_oi    ?? valoresOI.udisc    ?? '',
+        pmax:     examenData?.pmax_oi     ?? valoresOI.pmax     ?? ''
+    };
+}
         
         const parseNumber = (val) => {
             if (val === null || val === undefined || val === '') return null;
@@ -313,6 +332,7 @@ if (esCombinado) {
             },
             valores_od: valoresOD,
             valores_oi: valoresOI,
+            nr_flags: nrFlags, 
         
             diagnostico_od: examenData?.diagnostico_od || '',
             diagnostico_oi: examenData?.diagnostico_oi || '',
