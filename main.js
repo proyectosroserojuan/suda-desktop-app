@@ -4,7 +4,12 @@ const { autoUpdater } = require('electron-updater');
 const { dialog } = require('electron');
 
 const path = require('path');
+//require('dotenv').config({ path: path.join(__dirname, '.env') });
 require('dotenv').config({ path: path.join(__dirname, '.env') });
+
+
+
+
 const { exec } = require('child_process');
 
 const { shell } = require('electron');
