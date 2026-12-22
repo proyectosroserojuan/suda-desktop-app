@@ -76,3 +76,6 @@ S.U.D.A*.exe
 ffmpeg.dll
 app.asar
 electron.exe
+
+# Credenciales privadas
+credentials/

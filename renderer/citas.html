@@ -572,7 +572,7 @@
     SERVIDOR UDA
   </button>
   <span id="postgresStatus" style="font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: #f1f5f9; color: #475569;">
-    ⏳ Verificando...
+    Verificando...
   </span>
 </div>
 </div>
@@ -594,7 +594,7 @@
         <form id="formCita">
           <div class="form-grid">
             <div class="group" style="position: relative;">
-              <label>🔍 Paciente</label>
+              <label> Paciente</label>
               <input type="text" id="buscarPaciente" placeholder="Buscar por nombre o cédula..." autocomplete="off">
               <div id="resultadosBusqueda" class="resultados-busqueda"></div>
               <select id="pacientesSelect" required style="margin-top: 8px;">
@@ -1038,8 +1038,8 @@ window.editarCita = async function(id) {
             document.getElementById('motivo').value = cita.motivo || '';
 
             formCita.dataset.editandoId = id;
-            document.querySelector('.form-header h2').innerHTML = '✏️ Editando Cita';
-            document.querySelector('.btn-save').innerHTML = '✏️ Actualizar Cita';
+            document.querySelector('.form-header h2').innerHTML = ' Editando Cita';
+            document.querySelector('.btn-save').innerHTML = 'Actualizar Cita';
 
             document.querySelector('.form-sidebar').scrollIntoView({ behavior: 'smooth' });
         }

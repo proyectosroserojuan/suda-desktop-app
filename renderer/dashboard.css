@@ -10,6 +10,205 @@ body {
   background: #f5f7fa;
 }
 
+
+/* ===== DASHBOARD PROFESIONAL S.U.D.A. ===== */
+
+/* Eliminar barra lateral */
+.sidebar {
+    display: none !important;
+}
+
+/* Ocupación completa */
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f3f5f8;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    height: auto;
+    width: 100%;
+}
+
+.content {
+    width: 100%;
+    min-width: 0;
+    padding: 24px clamp(14px, 3vw, 40px);
+    overflow: visible;
+    background: #f3f5f8;
+}
+
+/* Información del usuario */
+.user-info {
+    border-radius: 6px;
+    margin-bottom: 24px;
+    padding: 13px 20px;
+    box-shadow: 0 2px 7px rgba(0,0,0,.05);
+    border: 1px solid #dce2e9;
+    border-left: 4px solid #315b85;
+}
+
+.user-avatar {
+    background: #24476b;
+    border: none;
+}
+
+/* Encabezados */
+.content h1 {
+    font-size: clamp(1.4rem, 2vw, 1.9rem);
+    color: #26384d;
+}
+
+.content h1::after {
+    background: #426b96;
+    height: 3px;
+}
+
+.subtitle {
+    background: transparent;
+    border: none;
+    padding: 5px 0;
+    border-radius: 0;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+/* Módulos en una distribución horizontal */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 13px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.card {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #dce2e9;
+    border-bottom: 3px solid #426b96;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+    transform: none;
+    border-color: #426b96;
+    border-bottom-color: #24476b;
+    box-shadow: 0 4px 12px rgba(25,50,80,.10);
+}
+
+.card h3 {
+    color: #26384d;
+    font-size: 15px;
+    line-height: 1.4;
+    min-height: 42px;
+}
+
+.card h3 i {
+    color: #426b96;
+}
+
+.card p {
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 36px;
+    color: #64748b;
+}
+
+.card button {
+    background: #315b85;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.card button:hover {
+    background: #24476b;
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Imagen institucional inferior */
+.company-banner {
+    width: 100%;
+    min-height: 280px;
+    height: clamp(280px, 48vh, 540px);
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-radius: 7px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.company-banner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+    .content {
+        padding: 14px;
+    }
+
+    .user-info {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .user-details {
+        gap: 8px;
+    }
+
+    .logout-btn {
+        padding: 9px 13px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card h3 {
+        font-size: 13px;
+    }
+
+    .card p {
+        font-size: 11px;
+    }
+
+    .company-banner {
+        height: 300px;
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 360px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
 /* CONTENEDOR */
 .dashboard-container {
   display: flex;
